@@ -18,8 +18,8 @@ https://raw.githubusercontent.com/25175/dinyue/main/surge/wool_scripts/blockAds.
 
 ## 最近一次同步
 
-- Upstream SHA256: `3ada09eb969ed79f77c471bb753130360e6a2f95bf6fb79150c7207a09de5aae`
-- Upstream lines: `9271`
+- Upstream SHA256: `6394acd117a8d0cd6f6ee2e6b3dfd38f255a25ccaf70e81c519c40d0fde83b3d`
+- Upstream lines: `9354`
 - Omitted conflicting units: `11`
 
 本地更新：
