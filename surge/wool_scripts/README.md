@@ -14,6 +14,7 @@ https://raw.githubusercontent.com/25175/dinyue/main/surge/wool_scripts/blockAds.
 
 - 删除所有含排除关键词的改写、Map Local、脚本与注释行
 - MITM `hostname` 长行仅剔除冲突主机名，保留其余主机名
+- 合并完全相同的指令，保护自定义白名单、抖音 API、推送与商店关键域名
 - 许可证：GPL-3.0-or-later; full text: LICENSES/fmz200-wool_scripts-GPL-3.0.txt
 
 ## 最近一次同步

@@ -1,0 +1,20 @@
+# AdsExtra | TG-Twilight/AWAvenue-Ads-Rule | 19 | see surge/mobile/README.md
+DOMAIN,c.evidon.com
+DOMAIN,ws-keyboard.shouji.sogou.com
+DOMAIN-KEYWORD,-ad.sm.cn
+DOMAIN-KEYWORD,-ad.video.yximgs.com
+DOMAIN-KEYWORD,-ad.wtzw.com
+DOMAIN-KEYWORD,-be-pack-sign.pglstatp-toutiao.com
+IP-CIDR,111.20.26.186/32,no-resolve
+IP-CIDR,112.84.130.73/32,no-resolve
+IP-CIDR,116.142.251.100/32,no-resolve
+IP-CIDR,116.177.251.215/32,no-resolve
+IP-CIDR,120.77.173.114/32,no-resolve
+IP-CIDR,123.56.23.22/32,no-resolve
+IP-CIDR,14.29.101.160/32,no-resolve
+IP-CIDR,14.29.101.168/32,no-resolve
+IP-CIDR,14.29.101.169/32,no-resolve
+IP-CIDR,182.254.116.116/32,no-resolve
+IP-CIDR,203.205.137.89/32,no-resolve
+IP-CIDR,218.77.192.51/32,no-resolve
+IP-CIDR,38.190.225.166/32,no-resolve

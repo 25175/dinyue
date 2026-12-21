@@ -2,6 +2,7 @@
 """Mirror fmz200/wool_scripts Surge blockAds module with Spotify influence removed."""
 from __future__ import annotations
 
+from mobile_guard import protected
 import argparse
 import hashlib
 import re
@@ -117,7 +118,30 @@ def transform(source: bytes) -> tuple[str, int, int, str]:
     while body and body[0].strip() == "":
         body.pop(0)
 
-    output = "\n".join(header + body) + "\n"
+    # Preserve order and matching flags. Only collapse identical directives.
+    cleaned, seen = [], set()
+    section = ''
+    for line in body:
+        if line.startswith('['):
+            section = line
+        if not line or line.startswith(('#', ';', '//', '[')):
+            cleaned.append(line)
+            continue
+        if section == '[Rule]':
+            fields = line.split(',')
+            if len(fields) > 2 and fields[2].startswith('REJECT') and fields[0] in ('DOMAIN', 'DOMAIN-SUFFIX', 'DOMAIN-KEYWORD') and protected(fields[1], fields[0]=='DOMAIN-SUFFIX'):
+                continue
+            if line.startswith('AND,') and 'amemv.com' in line and 'REJECT' in line:
+                continue
+        if section == '[MITM]' and line.startswith('hostname = %APPEND% '):
+            hosts = (v.strip() for v in line.split('%APPEND%',1)[1].split(','))
+            line = 'hostname = %APPEND% ' + ', '.join(dict.fromkeys(v for v in hosts if v and not v.endswith(('amemv.com','aweme.snssdk.com'))))
+        key = (section,line)
+        if key in seen:
+            continue
+        seen.add(key)
+        cleaned.append(line)
+    output = "\n".join(header + cleaned) + "\n"
     if EXCLUDED_SUBSTRING in output.casefold():
         raise RuntimeError("published output contains Spotify")
     for required in ("[Rule]", "[URL Rewrite]", "[Script]", "[MITM]"):
@@ -144,6 +168,7 @@ def render_readme(source_count: int, omitted: int, source_sha256: str) -> str:
 
 - 删除所有含排除关键词的改写、Map Local、脚本与注释行
 - MITM `hostname` 长行仅剔除冲突主机名，保留其余主机名
+- 合并完全相同的指令，保护自定义白名单、抖音 API、推送与商店关键域名
 - 许可证：{LICENSE_NOTICE}
 
 ## 最近一次同步

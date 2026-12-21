@@ -1,0 +1,23 @@
+# Surge iOS 分流与去广告
+
+[每六小时更新](../../.github/workflows/sync-mobile.yml)，生成和回归测试成功才提交。手机用 main 分支订阅，规则刷新间隔可设为 3600 秒。上游失效时保留上一版。此目录不包含设备配置、节点和脚本参数。
+
+| 文件 | 类型与策略 | 处理方式 |
+| --- | --- | --- |
+| Reject.list | DOMAIN-SET，REJECT-DROP | 合并仓库已过滤的 Sukka 与 anti-AD。按完整标签去重，保留精确域名与后缀的区别 |
+| AdsExtra.list | RULE-SET，REJECT | AWAvenue 剔除上表已覆盖的条目及白名单后剩余的域名、关键词和单 IP 规则 |
+| Crypto.list | RULE-SET，币 | 合并交易所、钱包、链上服务和行情域名。保留精确主机匹配，不按币名子串匹配 |
+| TikTok.list | RULE-SET，TikTok | 排除抖音共享的 snssdk.com、剪映、Trae 等通用服务 |
+| X.list | RULE-SET，X | 包含短链接、图片和视频域名。grok.x.com 需在此前匹配 AIGC |
+| Direct.list | RULE-SET，DIRECT | 自定义直连中移除 mt、seller、navy、ipv6 这四个宽泛的关键词，原始源不变 |
+
+建议保留内网规则在业务分组之前。将具体业务放在通用代理规则之前。Reject 和 AdsExtra 替代原来两份 DNS 广告列表与 AWAvenue 模块，避免重复启用。URL、响应体和脚本类处理见 [wool_scripts 清洗模块](../wool_scripts/README.md)。脚本与系统功能插件不能用域名列表直接替代。禁止对抖音主 API 做 HTTPS 解密，保留独立广告域名匹配。
+
+## 来源和许可
+
+- [v2fly/domain-list-community](https://github.com/v2fly/domain-list-community) 的 twitter、tiktok、category-cryptocurrency 及其引用，保留 MIT 声明于 [LICENSES](../../LICENSES/)。
+- [blackmatrix7/ios_rule_script](https://github.com/blackmatrix7/ios_rule_script/tree/master/rule/Surge) 的 Twitter、TikTok、Crypto、Cryptocurrency、OKX 和 Binance，GPL-2.0，合并后的分流数据依此许可发布。
+- [TG-Twilight/AWAvenue-Ads-Rule](https://github.com/TG-Twilight/AWAvenue-Ads-Rule) Surge RULE-SET，GPL-3.0，增量文件依此许可发布。
+- [Sukka](https://ruleset.skk.moe/List/domainset/reject.conf) 和 [anti-AD](https://github.com/privacy-protection-tools/anti-AD) 来自 [现有同步流程](../../scripts/overlap_fix.py)，沿用各自上游条款。自定义放行源自本仓库的 Dinyue 列表。
+
+运行 `python3 scripts/sync_mobile.py` 生成，`python3 scripts/test_mobile.py` 离线验证，`python3 scripts/sync_mobile.py --check` 对照当前上游。误拦时先核实 Surge 的最终匹配和模块来源，在 `scripts/mobile_guard.py` 中优先用精确域名添加例外，并补充回归测试。域名分组不背书网站身份。
