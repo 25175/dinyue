@@ -8,6 +8,7 @@ on:
     branches: [main]
     paths:
       - "scripts/sync_wool_surge_module.py"
+      - "scripts/mobile_guard.py"
       - ".github/workflows/sync-wool-surge-module.yml"
       - "LICENSES/fmz200-wool_scripts-GPL-3.0.txt"
 

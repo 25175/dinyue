@@ -6,10 +6,14 @@ BASE = Path(__file__).resolve().parents[1] / "surge/generated/Rules"
 EXACT = set(
     """amp-api.apps.apple.com amp-api-edge.apps.apple.com amp-api-search-edge.apps.apple.com
 bag.itunes.apple.com is1-ssl.mzstatic.com apptrailers.itunes.apple.com fpinit.itunes.apple.com
-aweme.snssdk.com p3-tt.byteimg.com security-lq.snssdk.com frontier-aweme.snssdk.com
+firebaseremoteconfig.googleapis.com firebaseinappmessaging.googleapis.com tpns.qq.com
+qzs.qq.com ios.video.mpush.qq.com atoken.m.taobao.com im-x.jd.com at.alicdn.com
+wup.imtt.qq.com api.sm.cn aweme.snssdk.com p3-tt.byteimg.com security-lq.snssdk.com frontier-aweme.snssdk.com
 frontier-aweme-hl.snssdk.com""".split()
 )
-SUFFIX = set("douyinvod.com douyinpic.com tailscale.com ts.net".split())
+SUFFIX = set(
+    "douyinvod.com douyinpic.com tailscale.com ts.net jiguang.cn umsns.com mob.com".split()
+)
 for source in ("DIRECT", "AIGC", "Proxy", "Japan"):
     for row in (BASE / f"Dinyue-{source}.list").read_text().splitlines():
         fields = row.lower().split(",")

@@ -1180,13 +1180,6 @@ DOMAIN-SUFFIX,js.moatads.com,REJECT
 DOMAIN-SUFFIX,px.moatads.com,REJECT
 DOMAIN-SUFFIX,z.moatads.com,REJECT
 # 创智汇聚, REJECT
-DOMAIN-SUFFIX,cca.mob.com,REJECT
-DOMAIN-SUFFIX,api.cmt.mob.com,REJECT
-DOMAIN-SUFFIX,c.data.mob.com,REJECT
-DOMAIN-SUFFIX,devs.data.mob.com,REJECT
-DOMAIN-SUFFIX,m.data.mob.com,REJECT
-DOMAIN-SUFFIX,api.exc.mob.com,REJECT
-DOMAIN-SUFFIX,api.share.mob.com,REJECT
 # Mobfox, REJECT
 DOMAIN-SUFFIX,mobfox.com,REJECT
 DOMAIN-SUFFIX,my.mobfox.com,REJECT
@@ -1594,7 +1587,6 @@ DOMAIN-SUFFIX,ipengtai.huanqiu.com,REJECT
 # 开屏广告 感谢#Dragon分享, REJECT
 DOMAIN-SUFFIX,anythinktech.com,REJECT
 DOMAIN-SUFFIX,adkwai.com,REJECT
-DOMAIN-SUFFIX,mob.com,REJECT
 
 # > 会声会影
 DOMAIN-SUFFIX,huishenghuiying.com.cn,REJECT
@@ -1872,11 +1864,9 @@ DOMAIN,huatuocode.huatuo.qq.com,REJECT
 DOMAIN,info4.video.qq.com,REJECT
 DOMAIN,info6.video.qq.com,REJECT
 DOMAIN,ios.bugly.qq.com,REJECT
-DOMAIN,ios.video.mpush.qq.com,REJECT
 DOMAIN,otheve.beacon.qq.com,REJECT
 DOMAIN,pgdt.gtimg.cn,REJECT
 DOMAIN,qzs.gdtimg.com,REJECT
-DOMAIN,qzs.qq.com,REJECT
 DOMAIN,rmonitor.qq.com,REJECT
 DOMAIN,sdk.e.qq.com,REJECT
 DOMAIN,sdkconfig.video.qq.com,REJECT
@@ -1884,11 +1874,9 @@ DOMAIN,t.gdt.qq.com,REJECT
 DOMAIN,tmead.y.qq.com,REJECT
 DOMAIN,tmeadbak.y.qq.com,REJECT
 DOMAIN,tmeadcomm.y.qq.com,REJECT
-DOMAIN,tpns.qq.com,REJECT
 DOMAIN,v.gdt.qq.com,REJECT
 DOMAIN,v2.gdt.qq.com,REJECT
 DOMAIN,win.gdt.qq.com,REJECT
-DOMAIN,wup.imtt.qq.com,REJECT
 DOMAIN,tpstelemetry.tencent.com,REJECT
 DOMAIN-KEYWORD,trace.qq.com,REJECT
 DOMAIN-KEYWORD,trace.video.qq.com,REJECT
@@ -1907,10 +1895,6 @@ DOMAIN,aspect-upush.umeng.com,REJECT
 DOMAIN,plbslog.umeng.com,REJECT
 DOMAIN,log.umtrack.com,REJECT
 DOMAIN,aaid.umeng.com,REJECT
-DOMAIN,log.umsns.com,REJECT
-DOMAIN,sdk.verification.jiguang.cn,REJECT
-DOMAIN,smartop-sdkapi.jiguang.cn,REJECT
-DOMAIN-SUFFIX,jiguang.cn,REJECT
 DOMAIN,sdk.tianmu.mobi,REJECT
 DOMAIN,tracker.tianmu.mobi,REJECT
 DOMAIN,sdk.beizi.biz,REJECT
@@ -2442,7 +2426,6 @@ DOMAIN,tangram.e.qq.com,REJECT
 DOMAIN,tmeadbak.y.qq.com-NO-DROP,REJECT
 DOMAIN-SUFFIX,imtmp.net,REJECT
 DOMAIN-SUFFIX,rqd.qq.com,REJECT
-DOMAIN-SUFFIX,wup.imtt.qq.com,REJECT
 DOMAIN-SUFFIX,android.rqd.qq.com,REJECT
 DOMAIN-SUFFIX,e.qq.com,REJECT
 DOMAIN-SUFFIX,v.gdt.qq.com,REJECT

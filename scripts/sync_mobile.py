@@ -14,6 +14,7 @@ BASE = ROOT / "surge/generated/Rules"
 V2 = "https://codeload.github.com/v2fly/domain-list-community/tar.gz/refs/heads/master"
 BM = "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Surge/{0}/{0}.list"
 AWA = "https://raw.githubusercontent.com/TG-Twilight/AWAvenue-Ads-Rule/main/Filters/AWAvenue-Ads-Rule-Surge-RULE-SET.list"
+LIMBO = "https://raw.githubusercontent.com/limbopro/Adblock4limbo/main/Adblock4limbo_surge.list"
 HOST = re.compile(r"[a-z0-9_-]+(?:\.[a-z0-9_-]+)*\.[a-z]{2,}")
 
 
@@ -148,6 +149,48 @@ def ads():
         if options and options != ["no-resolve"]:
             raise ValueError(line)
         rules.add(line)
+    # Limit new third-party blocks to unambiguous ad hostnames. Never import
+    # arbitrary keyword, script, policy, or shared CDN suffix directives.
+    data = fetch(LIMBO).decode("utf-8-sig").splitlines()
+    if sum(l.startswith("DOMAIN") for l in data) < 200:
+        raise ValueError("Incomplete Adblock4limbo source")
+    for line in data:
+        fields = line.strip().lower().split(",")
+        if (
+            len(fields) != 3
+            or fields[2] != "reject"
+            or fields[0] not in ("domain", "domain-suffix")
+        ):
+            continue
+        h = fields[1]
+        if not HOST.fullmatch(h) or not re.match(
+            r"^(?:ad[sx]?[-.]|adtrack|adfile|admonitor|adimg|adbehavior|adextra|app-ad\.)",
+            h,
+        ):
+            continue
+        if protected(h, True) or suffix.intersection(parents(h)) or h in compact:
+            continue
+        rules.add("DOMAIN," + h)
+    # Keep the platform SNI match even when DNS already blocks the domain:
+    # connections made directly to an IP never looked it up through Surge.
+    platforms = (OUT / "platforms.txt").read_text().splitlines()
+    for row in platforms:
+        if row.startswith("#") or not row:
+            continue
+        kind, host = row.split(",")
+        if kind not in ("DOMAIN", "DOMAIN-SUFFIX") or not HOST.fullmatch(host):
+            raise ValueError(row)
+        if not protected(host, True):
+            rules.add(row)
+    suffixes = {r.split(",")[1] for r in rules if r.startswith("DOMAIN-SUFFIX,")}
+    rules = {
+        r
+        for r in rules
+        if not r.startswith(("DOMAIN,", "DOMAIN-SUFFIX,"))
+        or not suffixes.intersection(
+            parents(r.split(",")[1])[int(r.startswith("DOMAIN-SUFFIX,")) :]
+        )
+    }
     return sorted(compact), sorted(rules)
 
 
@@ -205,7 +248,7 @@ def main(check):
         ("TikTok", tt, 30, "v2fly + blackmatrix7"),
         ("X", x, 18, "v2fly + blackmatrix7"),
         ("Reject", merged, 120000, "Sukka + anti-AD"),
-        ("AdsExtra", awa, 1, "TG-Twilight/AWAvenue-Ads-Rule"),
+        ("AdsExtra", awa, 180, "AWAvenue + Adblock4limbo + ad platforms"),
     ]:
         if len(rows) < minimum or len(rows) != len(set(rows)):
             raise ValueError(name)
