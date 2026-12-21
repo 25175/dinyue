@@ -31,6 +31,13 @@ class TestMobile(unittest.TestCase):
                 ]
                 self.assertEqual(hits, [expected] if expected else [], h)
 
+    def test_background_updates(self):
+        parts = []
+        for i in range(8):
+            self.assertLess((OUT / f"Reject-{i}.list").stat().st_size, 950000)
+            parts.extend(entries(f"Reject-{i}"))
+        self.assertEqual(sorted(parts), entries("Reject"))
+
     def test_exceptions(self):
         rows = entries("Reject")
         ds = set(rows)

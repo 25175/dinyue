@@ -4,6 +4,7 @@ import argparse
 import io
 import re
 import tarfile
+import zlib
 from pathlib import Path
 from mobile_guard import parents, protected
 from urllib.request import urlopen
@@ -242,12 +243,21 @@ def main(check):
             raise ValueError("Overlapping or incomplete service rules")
         seen.update(entries)
     OUT.mkdir(exist_ok=True)
+    # The iOS network extension cannot always index a large update in background.
+    # Hash buckets stay stable when unrelated rows are inserted or removed.
+    parts = [[] for _ in range(8)]
+    for row in merged:
+        parts[zlib.crc32(row.encode()) % len(parts)].append(row)
     for name, rows, minimum, source in [
         ("Direct", direct, 12, "Dinyue"),
         ("Crypto", crypto, 250, "v2fly + blackmatrix7"),
         ("TikTok", tt, 30, "v2fly + blackmatrix7"),
         ("X", x, 18, "v2fly + blackmatrix7"),
         ("Reject", merged, 120000, "Sukka + anti-AD"),
+        *(
+            (f"Reject-{i}", part, 13000, "Sukka + anti-AD")
+            for i, part in enumerate(parts)
+        ),
         ("AdsExtra", awa, 180, "AWAvenue + Adblock4limbo + ad platforms"),
     ]:
         if len(rows) < minimum or len(rows) != len(set(rows)):

@@ -11,6 +11,8 @@
 | X.list | RULE-SET，X | 包含短链接、图片和视频域名。grok.x.com 需在此前匹配 AIGC |
 | Direct.list | RULE-SET，DIRECT | 自定义直连中移除 mt、seller、navy、ipv6 这四个宽泛的关键词，原始源不变 |
 
+iOS 后台更新如提示资源过大，可用 `Reject-0.list` 至 `Reject-7.list` 八份 DOMAIN-SET 替换单文件 `Reject.list`，不要同时加载两种版本。构建按域名稳定分片，测试验证合并后逐条一致。
+
 建议保留内网规则在业务分组之前。将具体业务放在通用代理规则之前。Reject 和 AdsExtra 替代原来两份 DNS 广告列表与 AWAvenue 模块，避免重复启用。URL、响应体和脚本类处理见 [wool_scripts 清洗模块](../wool_scripts/README.md)。脚本与系统功能插件不能用域名列表直接替代。禁止对抖音主 API 做 HTTPS 解密，保留独立广告域名匹配。
 
 `platforms.txt` 汇总广告服务商的公开域名，参考可莉 [ProxyResource](https://github.com/luestr/ProxyResource) 广告平台拦截器，按 CC BY-NC-SA 4.0 署名、非商业、相同方式共享。仅保留人工筛选、排序后的域名事实，去掉推送和登录域名。该部分用 `extended-matching` 检查直接连 IP 时的 TLS SNI，DNS 层无法覆盖这种连接。屏蔽项以一份 AdsExtra 规则集下发，按类型和域名去重。HTTPDNS、视频响应修改、开屏和应用专用脚本由原模块分别更新。不要把个人模块、证书或完整配置提交到本仓库。
