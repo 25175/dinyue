@@ -1,10 +1,11 @@
-# AdsExtra | AWAvenue + Adblock4limbo + ad platforms | 243 | see surge/mobile/README.md
+# AdsExtra | AWAvenue + Adblock4limbo + ad platforms | 247 | see surge/mobile/README.md
 DOMAIN,acjs.aliyun.com
 DOMAIN,acs4baichuan.m.taobao.com
 DOMAIN,ad-evods.tianya.tv
 DOMAIN,ad-stat.ksosoft.com
 DOMAIN,ad.aggrxinc.com
 DOMAIN,ad.k.21cn.com
+DOMAIN,ad.nbxskeji.com
 DOMAIN,ad.pornimg.xyz
 DOMAIN,adash.man.aliyuncs.com
 DOMAIN,adbehavior.wsa.ximalaya.com
@@ -56,6 +57,7 @@ DOMAIN,otheve.beacon.qq.com
 DOMAIN,partner.uc.cn
 DOMAIN,pro.bugly.qq.com
 DOMAIN,redirect.shunchangzhixing.com
+DOMAIN,report.shunchangzhixing.com
 DOMAIN,retcode.alicdn.com
 DOMAIN,rmonitor.qq.com
 DOMAIN,route-stats.d.meituan.net
@@ -64,6 +66,8 @@ DOMAIN,stat6.y.qq.com
 DOMAIN,statis.miwuad.com
 DOMAIN,tmeadbak.y.qq.com
 DOMAIN,tpstelemetry.tencent.com
+DOMAIN,ulog-sdk.ksapisrv.com
+DOMAIN,union.eff.qq.com
 DOMAIN,wn.pos.baidu.com
 DOMAIN,ws-keyboard.shouji.sogou.com
 DOMAIN-KEYWORD,-ad.sm.cn
