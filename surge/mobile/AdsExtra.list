@@ -1,4 +1,4 @@
-# AdsExtra | AWAvenue + Adblock4limbo + ad platforms | 247 | see surge/mobile/README.md
+# AdsExtra | AWAvenue + Adblock4limbo + ad platforms | 254 | see surge/mobile/README.md
 DOMAIN,acjs.aliyun.com
 DOMAIN,acs4baichuan.m.taobao.com
 DOMAIN,ad-evods.tianya.tv
@@ -29,6 +29,8 @@ DOMAIN,app-ad.variflight.com
 DOMAIN,app-analytics-services.com
 DOMAIN,arms-retcode.aliyuncs.com
 DOMAIN,babel-statistics-android.d.meituan.net
+DOMAIN,bdlog.tanx.com
+DOMAIN,bootrealtime.uve.weibo.com
 DOMAIN,c.evidon.com
 DOMAIN,c.sm.cn
 DOMAIN,click-bes.baidu.com
@@ -37,6 +39,7 @@ DOMAIN,df.tanx.com
 DOMAIN,dig.bdurl.net
 DOMAIN,ems.youku.com
 DOMAIN,et.tanx.com
+DOMAIN,ex.m.jd.com
 DOMAIN,extlog.snssdk.com
 DOMAIN,fundingchoicesmessages.google.com
 DOMAIN,guide2.bianxianmao.com
@@ -55,6 +58,8 @@ DOMAIN,opehs.tanx.com
 DOMAIN,ossgw.alicdn.com
 DOMAIN,otheve.beacon.qq.com
 DOMAIN,partner.uc.cn
+DOMAIN,preload-click.uve.weibo.com
+DOMAIN,preload-impression.uve.weibo.com
 DOMAIN,pro.bugly.qq.com
 DOMAIN,redirect.shunchangzhixing.com
 DOMAIN,report.shunchangzhixing.com
@@ -62,6 +67,8 @@ DOMAIN,retcode.alicdn.com
 DOMAIN,rmonitor.qq.com
 DOMAIN,route-stats.d.meituan.net
 DOMAIN,sdk-log.partner.sm.cn
+DOMAIN,sdkclick.uve.weibo.com
+DOMAIN,sh.jd.com
 DOMAIN,stat6.y.qq.com
 DOMAIN,statis.miwuad.com
 DOMAIN,tmeadbak.y.qq.com
